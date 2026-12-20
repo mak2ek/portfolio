@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>선홍·민영 포트폴리오</title>
+<meta name="claude:search" content="선홍이와 민영이 두 사람의 ETF 포트폴리오(미국나스닥100, 미국S&P500, 인도Nifty50, 목표 비중 60:35:5)를 각각 보고 통합 탭에서 수익률과 자산 변동을 비교하는 주간 자동 기록 트래커입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6f8;--card:#fff;--tx:#1b1f27;--mu:#6b7280;--bd:#e5e7eb;--ac:#2563eb;--tr:#eef0f3;--up:#e5484d;--dn:#2563eb;--hd:#f6dcd9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1b1e26;--tx:#eceef2;--mu:#9aa1ad;--bd:#2c303a;--ac:#6ea0ff;--tr:#262a34;--up:#ff6b70;--dn:#6ea0ff;--hd:#3a2a2a}}
+:root[data-theme="dark"]{--bg:#111318;--card:#1b1e26;--tx:#eceef2;--mu:#9aa1ad;--bd:#2c303a;--ac:#6ea0ff;--tr:#262a34;--up:#ff6b70;--dn:#6ea0ff;--hd:#3a2a2a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:14px;color:var(--mu);margin:0 0 10px;font-weight:600}
+.hero{background:var(--hd);border-color:transparent;text-align:center}
+.hero .big{font-size:34px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.pr{font-size:26px;font-weight:800}
+.sub{color:var(--mu);font-size:13px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grid div{background:var(--card);border-radius:10px;padding:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{color:var(--mu);font-weight:600;text-align:right;padding:6px;font-size:12px;white-space:nowrap}
+td{padding:7px 6px;border-top:1px solid var(--bd);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;min-width:150px;white-space:normal}
+input,select{padding:7px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=number]{width:100px;text-align:right}
+input.w{width:64px}
+input.t{width:100%;min-width:140px}
+input:focus{outline:2px solid var(--ac);border-color:transparent}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.d{color:var(--up)}
+.btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.s{padding:5px 10px;font-size:13px}
+.note{color:var(--mu);font-size:12px;margin-top:8px}
+.flex{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sec h2{margin:0!important}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--tr);margin:6px 0}
+svg text{fill:var(--mu);font-size:13px}
+details summary{cursor:pointer;font-weight:600;color:var(--mu)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--mu);padding:8px 16px;border-radius:999px;font:inherit;cursor:pointer}.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .card{margin:0}.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:6px}.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.learn h3{font-size:17px;margin:16px 0 6px}.learn h3:first-of-type{margin-top:0}.learn p,.learn li{font-size:15.5px;line-height:1.75;margin:4px 0}.learn ul{padding-left:20px;margin:4px 0}.tip{background:var(--tr);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}.pill{display:inline-block;background:var(--tr);padding:2px 9px;border-radius:999px;font-size:13px;margin:2px 2px 2px 0}.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}details.g summary{padding:6px 0}
+[data-a="rec"],[data-a="px"],details.card:not(.g){display:none}input[readonly]{border-color:transparent;background:transparent;pointer-events:none}
+body.edit details.card:not(.g){display:block}body.edit [data-a="rec"]{display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>📈 선홍·민영 포트폴리오</h1><span class="sub" id="sync"></span></div>
+<div class="note" style="margin:-6px 0 12px" id="conn"></div>
+<div id="app"></div>
+
+</div>
+<script id="data" type="application/json">{"updated": "2026-12-20", "pricesAsOf": "2026-12-15", "people": [{"id": "s", "name": "선홍이", "principal": 20000000, "items": [{"n": "TIGER 미국나스닥100", "code": "133690", "q": 107, "w": 60}, {"n": "TIGER 미국S&P500", "code": "360750", "q": 427, "w": 35}, {"n": "KODEX 인도Nifty50", "code": "453810", "q": 92, "w": 5}]}, {"id": "m", "name": "민영이", "principal": 20000000, "items": [{"n": "TIGER 미국나스닥100", "code": "133690", "q": 84, "w": 60}, {"n": "TIGER 미국S&P500", "code": "360750", "q": 326, "w": 35}, {"n": "KODEX 인도Nifty50", "code": "453810", "q": 64, "w": 5}]}], "prices": {"133690": {"p": 155225, "d": "2026-12-15"}, "360750": {"p": 23575, "d": "2026-12-15"}, "453810": {"p": 12605, "d": "2026-12-15"}}, "history": {"s": [{"d": "2024-03-04", "t": 20000000}, {"d": "2024-03-17", "t": 20418966}, {"d": "2024-03-31", "t": 20858236}, {"d": "2024-04-22", "t": 20283098}, {"d": "2024-04-29", "t": 20614513}, {"d": "2024-05-10", "t": 20828108}, {"d": "2024-05-22", "t": 21092653}, {"d": "2024-06-22", "t": 22068420}, {"d": "2024-06-23", "t": 22068420}, {"d": "2024-06-30", "t": 21940905}, {"d": "2024-07-07", "t": 22325325}, {"d": "2024-07-14", "t": 22408940}, {"d": "2024-07-21", "t": 22510880}, {"d": "2024-07-28", "t": 21854780}, {"d": "2024-08-04", "t": 21353475}, {"d": "2024-08-11", "t": 21018400}, {"d": "2024-08-18", "t": 21864450}, {"d": "2024-08-25", "t": 21678300}, {"d": "2024-08-31", "t": 21604710}, {"d": "2024-09-01", "t": 21604710}, {"d": "2024-09-08", "t": 20999340}, {"d": "2024-09-15", "t": 21464355}, {"d": "2024-09-22", "t": 21929045}, {"d": "2024-09-29", "t": 21876045}, {"d": "2024-10-06", "t": 21954805}, {"d": "2024-10-13", "t": 22553805}, {"d": "2024-10-20", "t": 23053130}, {"d": "2024-10-27", "t": 23223995}, {"d": "2024-11-03", "t": 22811335}, {"d": "2024-11-10", "t": 23957540}, {"d": "2024-11-17", "t": 23823190}, {"d": "2024-11-24", "t": 23896865}, {"d": "2024-12-01", "t": 24022430}, {"d": "2024-12-08", "t": 24728535}, {"d": "2024-12-15", "t": 25044890}, {"d": "2024-12-22", "t": 24452275}, {"d": "2024-12-29", "t": 25370905}, {"d": "2025-01-05", "t": 24867100}, {"d": "2025-01-12", "t": 24824770}, {"d": "2025-01-19", "t": 24858700}, {"d": "2025-01-26", "t": 25021930}, {"d": "2025-02-02", "t": 25197825}, {"d": "2025-02-09", "t": 25104925}, {"d": "2025-02-16", "t": 25291685}, {"d": "2025-02-23", "t": 25169200}, {"d": "2025-03-02", "t": 24174085}, {"d": "2025-03-09", "t": 23423855}, {"d": "2025-03-16", "t": 22737590}, {"d": "2025-03-23", "t": 23285865}, {"d": "2025-03-30", "t": 23484615}, {"d": "2025-04-06", "t": 21559600}, {"d": "2025-04-13", "t": 21814400}, {"d": "2025-04-20", "t": 21244350}, {"d": "2025-04-27", "t": 22426720}, {"d": "2025-05-04", "t": 22514100}, {"d": "2025-05-11", "t": 22672755}, {"d": "2025-05-18", "t": 23722695}, {"d": "2025-05-25", "t": 23200995}, {"d": "2025-06-01", "t": 23545700}, {"d": "2025-06-08", "t": 23538915}, {"d": "2025-06-15", "t": 23569095}, {"d": "2025-06-22", "t": 23707495}, {"d": "2025-06-29", "t": 24405985}, {"d": "2025-07-06", "t": 24782540}, {"d": "2025-07-13", "t": 25018295}, {"d": "2025-07-20", "t": 25667510}, {"d": "2025-07-27", "t": 25563430}, {"d": "2025-08-03", "t": 25747020}, {"d": "2025-08-10", "t": 25779620}, {"d": "2025-08-17", "t": 26061875}, {"d": "2025-08-24", "t": 25681705}, {"d": "2025-08-31", "t": 26184240}, {"d": "2025-09-07", "t": 26282360}, {"d": "2025-09-14", "t": 26549060}, {"d": "2025-09-20", "t": 27019220}, {"d": "2025-09-27", "t": 27311140}, {"d": "2025-10-04", "t": 27522485}, {"d": "2025-10-11", "t": 28178890}, {"d": "2025-10-18", "t": 27529815}, {"d": "2025-10-25", "t": 28618535}, {"d": "2025-11-01", "t": 29031585}, {"d": "2025-11-08", "t": 28951420}, {"d": "2025-11-15", "t": 28801120}, {"d": "2025-11-22", "t": 28263360}, {"d": "2025-11-29", "t": 29471690}, {"d": "2025-12-06", "t": 29758660}, {"d": "2025-12-13", "t": 29891915}, {"d": "2025-12-20", "t": 29322190}, {"d": "2025-12-27", "t": 29280925}, {"d": "2026-01-03", "t": 29099620}, {"d": "2026-01-10", "t": 29485355}, {"d": "2026-01-17", "t": 29956515}, {"d": "2026-01-24", "t": 29657050}, {"d": "2026-01-31", "t": 29097820}, {"d": "2026-02-07", "t": 28785955}, {"d": "2026-02-14", "t": 28443100}, {"d": "2026-02-21", "t": 28750590}, {"d": "2026-02-28", "t": 28624635}, {"d": "2026-03-07", "t": 29346690}, {"d": "2026-03-14", "t": 29000820}, {"d": "2026-03-21", "t": 28873115}, {"d": "2026-03-28", "t": 28433940}, {"d": "2026-04-04", "t": 28645770}, {"d": "2026-04-11", "t": 29413295}, {"d": "2026-04-18", "t": 30651715}, {"d": "2026-04-25", "t": 31204545}, {"d": "2026-05-02", "t": 31241800}, {"d": "2026-05-09", "t": 32495000}, {"d": "2026-05-16", "t": 33668235}, {"d": "2026-05-23", "t": 34220490}, {"d": "2026-05-30", "t": 34797115}, {"d": "2026-06-06", "t": 35420625}, {"d": "2026-06-13", "t": 34175530}, {"d": "2026-06-20", "t": 35110185}, {"d": "2026-06-27", "t": 34217325}, {"d": "2026-07-04", "t": 34888840}, {"d": "2026-07-11", "t": 34191065}, {"d": "2026-07-18", "t": 33708610}, {"d": "2026-07-25", "t": 32304830}, {"d": "2026-08-01", "t": 31654415}, {"d": "2026-08-08", "t": 32452165}, {"d": "2026-08-15", "t": 32996175}, {"d": "2026-08-22", "t": 31542610}, {"d": "2026-08-29", "t": 31498330}, {"d": "2026-09-05", "t": 31093070}, {"d": "2026-09-12", "t": 30492495}, {"d": "2026-09-19", "t": 31653155}, {"d": "2026-09-26", "t": 32004295}, {"d": "2026-10-03", "t": 31572905}, {"d": "2026-10-10", "t": 31694645}, {"d": "2026-10-17", "t": 30866595}, {"d": "2026-10-24", "t": 29958200}, {"d": "2026-10-31", "t": 30042715}, {"d": "2026-11-07", "t": 28920605}, {"d": "2026-11-14", "t": 29658240}, {"d": "2026-11-21", "t": 27842795}, {"d": "2026-11-28", "t": 28474370}, {"d": "2026-12-05", "t": 28242010}, {"d": "2026-12-12", "t": 27177290}], "m": [{"d": "2025-07-20", "t": 20072340}, {"d": "2025-07-27", "t": 20002815}, {"d": "2025-08-03", "t": 20126020}, {"d": "2025-08-10", "t": 20151305}, {"d": "2025-08-17", "t": 20351890}, {"d": "2025-08-24", "t": 20094995}, {"d": "2025-08-31", "t": 20443690}, {"d": "2025-09-07", "t": 20514275}, {"d": "2025-09-14", "t": 20709600}, {"d": "2025-09-20", "t": 21034430}, {"d": "2025-09-27", "t": 21240055}, {"d": "2025-10-04", "t": 21385455}, {"d": "2025-10-11", "t": 21843290}, {"d": "2025-10-18", "t": 21388660}, {"d": "2025-10-25", "t": 22153735}, {"d": "2025-11-01", "t": 22429775}, {"d": "2025-11-08", "t": 22373470}, {"d": "2025-11-15", "t": 22275400}, {"d": "2025-11-22", "t": 21903790}, {"d": "2025-11-29", "t": 22746360}, {"d": "2025-12-06", "t": 22943080}, {"d": "2025-12-13", "t": 23041445}, {"d": "2025-12-20", "t": 22645410}, {"d": "2025-12-27", "t": 22617125}, {"d": "2026-01-03", "t": 22486830}, {"d": "2026-01-10", "t": 22909165}, {"d": "2026-01-17", "t": 23178775}, {"d": "2026-01-24", "t": 22949835}, {"d": "2026-01-31", "t": 22518165}, {"d": "2026-02-07", "t": 22306860}, {"d": "2026-02-14", "t": 22042025}, {"d": "2026-02-21", "t": 22280880}, {"d": "2026-02-28", "t": 22184545}, {"d": "2026-03-07", "t": 22748030}, {"d": "2026-03-14", "t": 22482290}, {"d": "2026-03-21", "t": 22383880}, {"d": "2026-03-28", "t": 22042380}, {"d": "2026-04-04", "t": 22207490}, {"d": "2026-04-11", "t": 22802265}, {"d": "2026-04-18", "t": 23766630}, {"d": "2026-04-25", "t": 24199940}, {"d": "2026-05-02", "t": 24230950}, {"d": "2026-05-09", "t": 25208100}, {"d": "2026-05-16", "t": 26121995}, {"d": "2026-05-23", "t": 26557899}, {"d": "2026-05-30", "t": 26968880}, {"d": "2026-06-06", "t": 27452625}, {"d": "2026-06-13", "t": 26485360}, {"d": "2026-06-20", "t": 27211095}, {"d": "2026-06-27", "t": 26513150}, {"d": "2026-07-04", "t": 27033605}, {"d": "2026-07-11", "t": 26492905}, {"d": "2026-07-18", "t": 26119020}, {"d": "2026-07-25", "t": 25027685}, {"d": "2026-08-01", "t": 24519805}, {"d": "2026-08-08", "t": 25125730}, {"d": "2026-08-15", "t": 25551320}, {"d": "2026-08-22", "t": 24423110}, {"d": "2026-08-29", "t": 24389720}, {"d": "2026-09-05", "t": 24075200}, {"d": "2026-09-12", "t": 23613220}, {"d": "2026-09-19", "t": 24514020}, {"d": "2026-09-26", "t": 24791940}, {"d": "2026-10-03", "t": 24461220}, {"d": "2026-10-10", "t": 24558270}, {"d": "2026-10-17", "t": 23906040}, {"d": "2026-10-24", "t": 23200010}, {"d": "2026-10-31", "t": 23262800}, {"d": "2026-11-07", "t": 22378370}, {"d": "2026-11-14", "t": 22953920}, {"d": "2026-11-21", "t": 21538870}, {"d": "2026-11-28", "t": 22028170}, {"d": "2026-12-05", "t": 21850100}, {"d": "2026-12-12", "t": 21021670}]}}</script>
+<script>
+const KEY="sh-portfolio-v2";
+const SEEDS={s:`2024-03-04 20000000
+2024-03-17 20418966
+2024-03-31 20858236
+2024-04-22 20283098
+2024-04-29 20614513
+2024-05-10 20828108
+2024-05-22 21092653
+2024-06-22 22068420
+2024-06-23 22068420
+2024-06-30 21940905
+2024-07-07 22325325
+2024-07-14 22408940
+2024-07-21 22510880
+2024-07-28 21854780
+2024-08-04 21353475
+2024-08-11 21018400
+2024-08-18 21864450
+2024-08-25 21678300
+2024-08-31 21604710
+2024-09-01 21604710
+2024-09-08 20999340
+2024-09-15 21464355
+2024-09-22 21929045
+2024-09-29 21876045
+2024-10-06 21954805
+2024-10-13 22553805
+2024-10-20 23053130
+2024-10-27 23223995
+2024-11-03 22811335
+2024-11-10 23957540
+2024-11-17 23823190
+2024-11-24 23896865
+2024-12-01 24022430
+2024-12-08 24728535
+2024-12-15 25044890
+2024-12-22 24452275
+2024-12-29 25370905
+2025-01-05 24867100
+2025-01-12 24824770
+2025-01-19 24858700
+2025-01-26 25021930
+2025-02-02 25197825
+2025-02-09 25104925
+2025-02-16 25291685
+2025-02-23 25169200
+2025-03-02 24174085
+2025-03-09 23423855
+2025-03-16 22737590
+2025-03-23 23285865
+2025-03-30 23484615
+2025-04-06 21559600
+2025-04-13 21814400
+2025-04-20 21244350
+2025-04-27 22426720
+2025-05-04 22514100
+2025-05-11 22672755
+2025-05-18 23722695
+2025-05-25 23200995
+2025-06-01 23545700
+2025-06-08 23538915
+2025-06-15 23569095
+2025-06-22 23707495
+2025-06-29 24405985
+2025-07-06 24782540
+2025-07-13 25018295
+2025-07-20 25667510
+2025-07-27 25563430
+2025-08-03 25747020
+2025-08-10 25779620
+2025-08-17 26061875
+2025-08-24 25681705
+2025-08-31 26184240
+2025-09-07 26282360
+2025-09-14 26549060
+2025-09-20 27019220
+2025-09-27 27311140
+2025-10-04 27522485
+2025-10-11 28178890
+2025-10-18 27529815
+2025-10-25 28618535
+2025-11-01 29031585
+2025-11-08 28951420
+2025-11-15 28801120
+2025-11-22 28263360
+2025-11-29 29471690
+2025-12-06 29758660
+2025-12-13 29891915
+2025-12-20 29322190
+2025-12-27 29280925
+2026-01-03 29099620
+2026-01-10 29485355
+2026-01-17 29956515
+2026-01-24 29657050
+2026-01-31 29097820
+2026-02-07 28785955
+2026-02-14 28443100
+2026-02-21 28750590
+2026-02-28 28624635
+2026-03-07 29346690
+2026-03-14 29000820
+2026-03-21 28873115
+2026-03-28 28433940
+2026-04-04 28645770
+2026-04-11 29413295
+2026-04-18 30651715
+2026-04-25 31204545
+2026-05-02 31241800
+2026-05-09 32495000
+2026-05-16 33668235
+2026-05-23 34220490
+2026-05-30 34797115
+2026-06-06 35420625
+2026-06-13 34175530
+2026-06-20 35110185
+2026-06-27 34217325
+2026-07-04 34888840
+2026-07-11 34191065
+2026-07-18 33708610
+2026-07-25 32304830
+2026-08-01 31654415
+2026-08-08 32452165
+2026-08-15 32996175
+2026-08-22 31542610
+2026-08-29 31498330
+2026-09-05 31093070
+2026-09-12 30492495
+2026-09-19 31653155
+2026-09-26 32004295
+2026-10-03 31572905
+2026-10-10 31694645
+2026-10-17 30866595
+2026-10-24 29958200
+2026-10-31 30042715
+2026-11-07 28920605
+2026-11-14 29658240
+2026-11-21 27842795
+2026-11-28 28474370
+2026-12-05 28242010
+2026-12-12 27177290`,m:`2025-07-20 20072340
+2025-07-27 20002815
+2025-08-03 20126020
+2025-08-10 20151305
+2025-08-17 20351890
+2025-08-24 20094995
+2025-08-31 20443690
+2025-09-07 20514275
+2025-09-14 20709600
+2025-09-20 21034430
+2025-09-27 21240055
+2025-10-04 21385455
+2025-10-11 21843290
+2025-10-18 21388660
+2025-10-25 22153735
+2025-11-01 22429775
+2025-11-08 22373470
+2025-11-15 22275400
+2025-11-22 21903790
+2025-11-29 22746360
+2025-12-06 22943080
+2025-12-13 23041445
+2025-12-20 22645410
+2025-12-27 22617125
+2026-01-03 22486830
+2026-01-10 22909165
+2026-01-17 23178775
+2026-01-24 22949835
+2026-01-31 22518165
+2026-02-07 22306860
+2026-02-14 22042025
+2026-02-21 22280880
+2026-02-28 22184545
+2026-03-07 22748030
+2026-03-14 22482290
+2026-03-21 22383880
+2026-03-28 22042380
+2026-04-04 22207490
+2026-04-11 22802265
+2026-04-18 23766630
+2026-04-25 24199940
+2026-05-02 24230950
+2026-05-09 25208100
+2026-05-16 26121995
+2026-05-23 26557899
+2026-05-30 26968880
+2026-06-06 27452625
+2026-06-13 26485360
+2026-06-20 27211095
+2026-06-27 26513150
+2026-07-04 27033605
+2026-07-11 26492905
+2026-07-18 26119020
+2026-07-25 25027685
+2026-08-01 24519805
+2026-08-08 25125730
+2026-08-15 25551320
+2026-08-22 24423110
+2026-08-29 24389720
+2026-09-05 24075200
+2026-09-12 23613220
+2026-09-19 24514020
+2026-09-26 24791940
+2026-10-03 24461220
+2026-10-10 24558270
+2026-10-17 23906040
+2026-10-24 23200010
+2026-10-31 23262800
+2026-11-07 22378370
+2026-11-14 22953920
+2026-11-21 21538870
+2026-11-28 22028170
+2026-12-05 21850100
+2026-12-12 21021670`};
+const seedH=id=>SEEDS[id].split("\n").map(l=>{const q=l.split(" ");return {d:q[0],t:+q[1]}});
+const COL={s:"#2563eb",m:"#f59e0b",t:"#6b7280"};
+const PAL=["#2563eb","#10b981","#f59e0b","#8b5cf6","#ef4444","#06b6d4"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=n=>Math.round(n).toLocaleString("ko-KR");
+const sg=n=>(n>=0?"+":"-")+f(Math.abs(n));
+const sp=n=>(n>=0?"+":"")+n.toFixed(2)+"%";
+const short=n=>Math.abs(n)>=1e8?(n/1e8).toFixed(2)+"억":(n/1e4).toLocaleString("ko-KR",{maximumFractionDigits:0})+"만";
+const today=()=>new Date().toLocaleDateString("sv",{timeZone:"Asia/Seoul"});
+function weekKey(){const t=new Date(Date.now()+9*36e5);let b=(t.getUTCDay()+1)%7;if(b===0&&t.getUTCHours()<10)b=7;t.setUTCDate(t.getUTCDate()-b);return t.toISOString().slice(0,10)}
+function missingWeeks(force){const out=[],d=new Date(weekKey()+"T00:00:00Z");for(let k=0;k<8;k++){const key=d.toISOString().slice(0,10);if((force&&k===0)||S.people.some(p=>!HS[p.id].some(h=>h.d===key)))out.push(key);d.setUTCDate(d.getUTCDate()-7)}return out.reverse()}
+function freshP(id){const mk=(q)=>[["TIGER 미국나스닥100",161555,60],["TIGER 미국S&P500",23895,35],["KODEX 인도Nifty50",12505,5]].map((x,k)=>({id:"abc"[k],n:x[0],p:x[1],q:q[k],w:x[2],tk:""}));
+ return id==="s"?{id:"s",name:"선홍이",hp:"history",principal:20000000,items:mk([107,427,92])}:{id:"m",name:"민영이",hp:"history2",principal:20000000,items:mk([84,326,64])}}
+function fresh(){return {ver:2,pt:"",ptDay:"",people:[freshP("s"),freshP("m")]}}
+function norm(x){if(!x)return null;if(x.ver===2&&x.people)return x;
+ if(x.ver===1&&x.items){const m=freshP("m");m.items.forEach(i=>{const o=x.items.find(y=>y.n===i.n);if(o)i.p=o.p});
+  return {ver:2,pt:x.pt||"",ptDay:x.ptDay||"",people:[{id:"s",name:x.name||"선홍이",hp:"history",principal:x.principal||20000000,items:x.items},m]}}return null}
+let DB=null,synced=false,tab="통합",mode="v",rng=0,armed="",status="";
+let DATA=null,S={people:[],pt:""},HS={},EDIT=false,LIVE="";
+const CODEKEY="abcdefgh";
+function apply(d){DATA=d;S={ver:2,pt:d.pricesAsOf?d.pricesAsOf+" 종가 기준":"",people:d.people.map(p=>({id:p.id,name:p.name,principal:p.principal,items:p.items.map((i,k)=>({id:CODEKEY[k],n:i.n,p:(d.prices[i.code]||{}).p||0,q:i.q,w:i.w,tk:i.code}))}))};HS=d.history}
+apply(JSON.parse(document.getElementById("data").textContent));
+const pTotal=p=>p.items.reduce((s,i)=>s+i.p*i.q,0);
+const byId=id=>S.people.find(p=>p.id===id);
+/* ---------- persistence ---------- */
+let tm=null;
+function persist(){try{localStorage.setItem(KEY2,JSON.stringify({u:Date.now(),S,HS}))}catch(e){}}
+function showSync(){const e=document.getElementById("sync");if(e)e.textContent=DB?(synced?"☁️ 저장됨":"☁️ 연결됨"):"이 기기에만 저장"}
+async function saveRec(p,rec){
+ const a=HS[p.id],k=a.findIndex(h=>h.d===rec.d);if(k>=0)a[k]=rec;else{a.push(rec);a.sort((x,y)=>x.d<y.d?-1:1)}
+ if(DB){try{await DB.db.doc(DB.base+"/lists/"+p.hp+"/"+rec.d).set(rec)}catch(e){}}}
+async function initDb(){
+ try{
+  const user=await claude.use("user"),db=await claude.use("db");if(!user||!db)return;
+  const id=await user.id(),base="data/users/"+id;
+  const d=await db.doc(base+"/main").get();
+  if(d.exists&&d.data().s){try{const x=norm(JSON.parse(d.data().s));if(x)S=x}catch(e){}}
+  for(const p of S.people){
+   const hs=await db.collection(base+"/lists/"+p.hp).get();
+   const dbH=hs.docs.map(x=>x.data()).filter(x=>x&&x.d),have=new Set(dbH.map(x=>x.d)),m=new Map((SEEDS[p.id]?seedH(p.id):[]).map(x=>[x.d,x]));
+   dbH.forEach(x=>m.set(x.d,x));HS[p.id]=[...m.values()].sort((a,b)=>a.d<b.d?-1:1);
+   if(!hs.metadata.fromCache&&SEEDS[p.id])for(const x of seedH(p.id)){if(!have.has(x.d))db.doc(base+"/lists/"+p.hp+"/"+x.d).set(x).catch(()=>{})}}
+  DB={db,base};synced=true
+ }catch(e){}}
+/* ---------- prices + weekly auto record ---------- */
+const names=()=>[...new Set(S.people.flatMap(p=>p.items.map(i=>i.n)))];
+async function updatePrices(auto){
+ if(auto&&S.ptDay===today())return true;
+ status="시세를 검색하는 중이에요... (최대 1분)";render();
+ try{
+  const sample=await claude.use("sample");
+  if(!sample){status="자동 시세를 쓸 수 없는 환경이에요. 가격을 직접 입력해 주세요.";render();return false}
+  const nm=names(),list=nm.map((n,k)=>({id:"k"+k,name:n}));
+  const r=await sample.json(`웹 검색으로 아래 국내 상장 ETF의 가장 최근 시세(장중이면 현재가, 아니면 직전 종가, 원화)를 찾아 JSON만 답하세요. 찾지 못한 종목은 생략하고 추측하지 마세요. 형식: {"prices":{"id":숫자},"asof":"기준 시각 또는 날짜"}\n종목: ${JSON.stringify(list)}`,{webSearch:true,cache:false});
+  let n=0;nm.forEach((name,k)=>{const v=r&&r.prices&&+r.prices["k"+k];if(v>0){S.people.forEach(p=>p.items.forEach(i=>{if(i.n===name)i.p=v}));n++}});
+  if(!n){status="가격을 찾지 못했어요. 직접 입력해 주세요.";render();return false}
+  S.pt=(r.asof?String(r.asof):new Date().toLocaleString("ko-KR"))+" (검색 기반, 지연 가능)";S.ptDay=today();
+  status=n+"개 종목 가격을 갱신했어요. 값이 맞는지 확인해 주세요.";persist();render();return n===nm.length
+ }catch(e){status="시세 검색 실패: "+((e&&e.message)||"알 수 없는 오류");render();return false}}
+async function recordWeek(manual){
+ const d=weekKey();
+ for(const p of S.people)await saveRec(p,{d,t:Math.round(pTotal(p)),at:new Date().toISOString()});
+ status=(manual?"":"자동 ")+"기록 완료: "+d+" 주 (두 사람 모두)";render()}
+async function autoWeekly(force){
+ const ds=missingWeeks(force);if(!ds.length)return;
+ status="토요일 오전 10시 시세(직전 장 마감 종가)를 찾는 중이에요... (최대 1분)";render();
+ try{
+  const sample=await claude.use("sample");
+  if(!sample){status="자동 시세를 쓸 수 없는 환경이에요. 가격을 입력하고 시세 업데이트 후 기록해 주세요.";render();return}
+  const nm=names(),list=nm.map((n,k)=>({id:"k"+k,name:n}));
+  const r=await sample.json(`웹 검색으로 아래 국내 상장 ETF가 각 기준일(토요일) 오전 10시에 가지고 있던 시세, 즉 그 토요일 직전 거래일의 종가(원화)를 찾아 JSON만 답하세요. 한국 증시는 토요일에 열리지 않으므로 보통 금요일 종가예요(공휴일이면 그 전 거래일). 찾지 못한 값은 생략하고 추측하지 마세요. 형식: {"dates":{"YYYY-MM-DD":{"id":숫자}}}\n기준일: ${JSON.stringify(ds)}\n종목: ${JSON.stringify(list)}`,{webSearch:true,cache:false});
+  const done=[],bad=[];
+  for(const d of ds){const pr=r&&r.dates&&r.dates[d];let ok=!!pr;
+   if(ok)nm.forEach((n,k)=>{const v=+pr["k"+k],ref=S.people[0].items.find(i=>i.n===n);if(!(v>0)||(ref&&ref.p&&Math.abs(v/ref.p-1)>.3))ok=false});
+   if(!ok){bad.push(d);continue}
+   for(const p of S.people){if(!force&&HS[p.id].some(h=>h.d===d))continue;
+    const t=p.items.reduce((s,i)=>{const k=nm.indexOf(i.n);return s+(k>=0?+pr["k"+k]:i.p)*i.q},0);
+    await saveRec(p,{d,t:Math.round(t),at:new Date().toISOString(),src:"토요일 10시 시세(검색)"})}
+   done.push(d)}
+  status=(done.length?"기록 완료: "+done.join(", ")+" (토요일 10시 시세 = 직전 장 마감 종가). ":"")+(bad.length?"찾지 못한 날짜: "+bad.join(", ")+" — 가격을 직접 확인해 '이번 주 기록'을 눌러 주세요.":"")
+ }catch(e){status="자동 기록 실패: "+((e&&e.message)||"알 수 없는 오류")}
+ render()}
+
+function connHtml(){return "가격 기준 "+esc(DATA.pricesAsOf)+" 종가 · 마지막 갱신 "+esc(DATA.updated)+(LIVE?" · "+esc(LIVE):"")}
+async function loadData(){
+ const us=[];
+ if(location.hostname.endsWith(".github.io"))us.push("https://raw.githubusercontent.com/"+location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||location.hostname)+"/main/data.json");
+ us.push("data.json");
+ for(const u of us){try{const r=await fetch(u+"?t="+Date.now());if(!r.ok)continue;const d=await r.json();if(d&&d.people&&d.history){apply(d);LIVE="최신 데이터";render();return}}catch(e){}}
+ LIVE="저장된 데이터 (최신 데이터를 불러오지 못했어요)";render()}
+/* ---------- series & chart ---------- */
+function seriesOf(p){const d=today(),a=HS[p.id].filter(h=>h.d!==d);a.push({d,t:Math.round(pTotal(p))});a.sort((x,y)=>x.d<y.d?-1:1);
+ if(!rng)return a;const c=new Date();c.setDate(c.getDate()-rng);const cs=c.toLocaleDateString("sv");return a.filter(h=>h.d>=cs)}
+const val=(t,P)=>mode==="v"?t:(t-P)/P*100;
+function mchart(lines,base){
+ const W=640,Hh=330,L=64,R=14,T0=22,B=46,all=lines.flatMap(l=>l.pts);
+ if(all.length<2)return '<div class="sub" style="padding:24px;text-align:center">기록이 쌓이면 그래프가 그려져요.</div>';
+ const xs=all.map(p=>Date.parse(p.d)),x0=Math.min(...xs),x1=Math.max(...xs);
+ let mn=Math.min(...all.map(p=>p.v)),mx=Math.max(...all.map(p=>p.v));
+ if(base!=null){mn=Math.min(mn,base);mx=Math.max(mx,base)}
+ const pad=(mx-mn)*.16||1;mn-=pad;mx+=pad;
+ const px=t=>L+(t-x0)/((x1-x0)||1)*(W-L-R),x=d=>px(Date.parse(d)),y=a=>Hh-B-(a-mn)/(mx-mn)*(Hh-B-T0);
+ const fm=a=>short(a)+"원",halo='style="fill:var(--tx);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px"';
+ let g="";[0,.25,.5,.75,1].forEach(r=>{const a=mn+(mx-mn)*r,yy=y(a);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--bd)"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${fm(a)}</text>`});
+ const span=(x1-x0)/864e5,tk=[],e=new Date(x1);
+ if(span>420){for(let yy=new Date(x0).getUTCFullYear()+1;yy<=e.getUTCFullYear();yy++)tk.push([Date.UTC(yy,0,1),yy+"년"])}
+ else{const c=new Date(x0);c.setUTCDate(1);c.setUTCMonth(c.getUTCMonth()+1);while(+c<=x1){tk.push([+c,(c.getUTCMonth()+1)+"월"]);c.setUTCMonth(c.getUTCMonth()+(span>200?2:1))}}
+ tk.forEach(t=>{g+=`<line x1="${px(t[0])}" x2="${px(t[0])}" y1="${T0}" y2="${Hh-B}" stroke="var(--bd)"/><text x="${px(t[0])}" y="${Hh-B+20}" text-anchor="middle">${t[1]}</text>`});
+ if(base!=null){const zy=y(base);g+=`<line x1="${L}" x2="${W-R}" y1="${zy}" y2="${zy}" stroke="var(--mu)" stroke-dasharray="5 4"/><text x="${L+4}" y="${zy-5}">시작 원금</text>`}
+ const sd=d=>{const q=d.split("-");return q[0]+"."+(+q[1])+"."+(+q[2])};
+ const pl=lines.map(l=>{if(l.pts.length<2)return "";const pts=l.pts.map(p=>x(p.d).toFixed(1)+","+y(p.v).toFixed(1)).join(" "),en=l.pts[l.pts.length-1],pk=l.pts.reduce((a,b)=>b.v>a.v?b:a),st=l.pts[0];
+  return `<polyline points="${pts}" fill="none" stroke="${l.c}" stroke-width="3" stroke-linejoin="round" ${l.dash?'stroke-dasharray="6 4"':""}/>
+  <circle cx="${x(st.d)}" cy="${y(st.v)}" r="4" fill="var(--card)" stroke="${l.c}" stroke-width="2.5"><title>${esc(l.n)} 시작 ${sd(st.d)}</title></circle>
+  <circle cx="${x(pk.d)}" cy="${y(pk.v)}" r="4.5" fill="var(--card)" stroke="${l.c}" stroke-width="2.5"/><text x="${Math.min(Math.max(x(pk.d),L+50),W-R-50)}" y="${y(pk.v)-9}" text-anchor="middle" ${halo}>최고 ${fm(pk.v)}</text>
+  <circle cx="${x(en.d)}" cy="${y(en.v)}" r="6" fill="${l.c}"/><text x="${W-R}" y="${y(en.v)+(en.v>=pk.v-1?22:-12)}" text-anchor="end" ${halo}>지금 ${fm(en.v)}</text>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="잔액 변화 그래프">${g}${pl}</svg><div class="leg">${lines.map(l=>`<span><i style="background:${l.c}"></i><b>${esc(l.n)}</b></span>`).join("")}<span class="sub">○ 시작 · ○ 최고 · ● 지금</span></div>`}
+function chartCard(lines,base,title){
+ return `<div class="card"><div class="sec"><h2>${title}</h2><div class="flex">`+
+ [[0,"전체"],[365,"1년"],[180,"6개월"],[90,"3개월"]].map(x=>`<button class="btn s ${rng===x[0]?"on":""}" data-a="g|${x[0]}">${x[1]}</button>`).join("")+`</div></div>${mchart(lines,base)}
+ <div class="flex" style="margin-top:8px"><button class="btn p" data-a="rec">이번 주 기록 추가</button><button class="btn" data-a="px">시세 업데이트</button></div>
+ <div class="note">${esc(status)||"기록은 매주 토요일 오전 10시 시세(= 금요일 장 마감 종가) 기준으로 자동 추가돼요."}</div></div>`}
+const man=n=>Math.round(n/1e4).toLocaleString("ko-KR")+"만 원";
+const ymd=d=>{const q=d.split("-");return q[0]+"년 "+(+q[1])+"월 "+(+q[2])+"일"};
+function story(p,T){const h0=HS[p.id][0];return `${ymd(h0.d)}, 원금 <b>${man(p.principal)}</b>으로 시작해서<br>지금은 <b>${man(T)}</b>이에요 (${T>=p.principal?"▲":"▼"} ${man(Math.abs(T-p.principal))})`}
+function yearly(ps){
+ const cy=today().slice(0,4),yrs=[...new Set(ps.flatMap(p=>HS[p.id].map(h=>h.d.slice(0,4))).concat([cy]))].sort();
+ const end=(p,y)=>{if(y===cy)return Math.round(pTotal(p));const a=HS[p.id].filter(h=>h.d.startsWith(y));return a.length?a[a.length-1].t:null};
+ return `<div class="card"><h2>해마다 잔액은 얼마였을까?</h2><div class="scroll"><table><tr><th>연도 (그 해 마지막 기록)</th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join("")}</tr>`+
+ yrs.map((y,yi)=>`<tr><td>${y}년${y===cy?" (지금)":""}</td>${ps.map(p=>{const t=end(p,y);if(t==null)return "<td>-</td>";let pv=null;for(let k=yi-1;k>=0&&pv==null;k--)pv=end(p,yrs[k]);const d=pv==null?null:t-pv;return `<td><b>${man(t)}</b>${d==null?"":` <span class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${man(Math.abs(d))}</span>`}</td>`}).join("")}</tr>`).join("")+`</table></div></div>`}
+let CALC={P:20000000,M:0,r:5,y:20};
+const fullS=p=>{const d=today(),a=HS[p.id].filter(h=>h.d!==d);a.push({d,t:Math.round(pTotal(p))});return a.sort((x,y)=>x.d<y.d?-1:1)};
+function dd(p){const a=fullS(p);let pk=0,pd="",worst=0,wd="",wp="",up=0,dn=0;
+ a.forEach((h,i)=>{if(h.t>pk){pk=h.t;pd=h.d}const x=h.t/pk-1;if(x<worst){worst=x;wd=h.d;wp=pd}if(i){h.t>a[i-1].t?up++:h.t<a[i-1].t&&dn++}});
+ const cur=a[a.length-1].t;return {worst,wd,wp,up,dn,fromPeak:cur/pk-1,pk,pd}}
+function fv(n){const g=1+CALC.r/100,P=CALC.P,M=CALC.M*12;return g===1?P+M*n:P*Math.pow(g,n)+M*(Math.pow(g,n)-1)/(g-1)}
+function learn(){
+ const ym=d=>{const q=d.split("-");return q[0]+"년 "+(+q[1])+"월"};
+ const n=CALC.y,tot=fv(n),put=CALC.P+CALC.M*12*n,gain=tot-put,double=CALC.r>0?(72/CALC.r).toFixed(1):"-";
+ let h=`<div class="card learn"><h2>📚 지수투자, 쉽게 알아보기</h2>
+ <h3>① 지수투자가 뭘까요?</h3>
+ <p><b>지수</b>는 시장 전체(또는 대표 기업 묶음)의 성적을 숫자 하나로 보여주는 점수예요. 예를 들어 <b>S&P500</b>은 미국의 대표 기업 500개를 묶은 지수예요.</p>
+ <p><b>지수투자</b>는 한 회사만 골라서 사는 대신, 그 묶음 전체를 한꺼번에 사는 방법이에요. 과일 한 개를 고르는 대신 <b>과일 바구니째</b> 사는 것과 비슷해요. 이 묶음을 주식처럼 쉽게 사고팔 수 있게 만든 상품이 <b>ETF</b>예요.</p>
+ <h3>② 지수투자의 좋은 점</h3>
+ <ul><li><b>나눠서 담아요(분산)</b>: 바구니 안의 한 회사가 어려워져도 나머지 회사들이 버텨 줘요.</li>
+ <li><b>비용이 낮은 편이에요</b>: 직접 종목을 골라 주는 펀드보다 수수료(보수)가 보통 더 낮아요.</li>
+ <li><b>고르는 부담이 적어요</b>: 어떤 회사가 오를지 맞히는 건 전문가에게도 어려워서, 오랜 기간 보면 지수를 못 이기는 전문가 펀드가 많다는 연구가 많아요.</li>
+ <li><b>시간이 내 편이에요</b>: 기업들이 성장하고 수익이 다시 불어나는 <b>복리</b> 효과를 오래 누릴 수 있어요.</li></ul>
+ <h3>③ 꼭 알아둘 점</h3>
+ <div class="tip">⚠️ 투자는 <b>원금보다 줄어들 수도 있어요.</b> 과거에 올랐다고 앞으로도 오른다는 보장은 없어요. 그래서 여윳돈으로, 오래, 나눠서 하는 게 중요해요.</div>
+ <ul><li>지수도 <b>쏠림</b>이 있어요. 나눠 담았어도 나스닥100은 기술 기업 비중이 높아요.</li>
+ <li>내려갈 때 놀라서 팔면 손해가 <b>확정</b>돼요. 기다리면 회복했던 경험이 아래 기록에도 있어요.</li></ul></div>`;
+ h+=`<div class="card learn"><h2>🔍 우리 포트폴리오 읽기</h2><div class="scroll"><table><tr><th>이름표</th><th>무엇을 담았나요?</th></tr>
+ <tr><td>TIGER 미국나스닥100</td><td style="white-space:normal;text-align:left">나스닥에 상장된 미국 대표 기업 100개. 기술 기업이 많아요. (비중 60%)</td></tr>
+ <tr><td>TIGER 미국S&P500</td><td style="white-space:normal;text-align:left">미국 대표 기업 500개. 업종이 더 다양해요. (비중 35%)</td></tr>
+ <tr><td>KODEX 인도Nifty50</td><td style="white-space:normal;text-align:left">인도 대표 기업 50개. 미국 밖으로 한 번 더 나눠 담아요. (비중 5%)</td></tr></table></div>
+ <p><span class="pill">TIGER</span><span class="pill">KODEX</span> 는 ETF를 만든 회사의 브랜드 이름이에요.</p>
+ <p><b>60 : 35 : 5</b>는 내 돈의 60%는 나스닥100, 35%는 S&P500, 5%는 인도에 두겠다는 <b>계획</b>이에요.</p>
+ <p><b>리밸런싱</b>은 가격이 오르내리다 비중이 계획과 달라졌을 때 다시 맞춰 주는 일이에요. 이 페이지의 "조정 수량"이 바로 그 계산이에요.</p></div>`;
+ h+=`<div class="card learn"><h2>📈 우리 기록에서 배우기</h2><div class="mini">`+S.people.map(p=>{const x=dd(p),T=pTotal(p),g=(T/p.principal-1)*100;
+  return `<div class="tip"><b>${esc(p.name)}</b><br>가장 높았을 때: <b>${man(x.pk)}</b> (${ym(x.pd)})<br>가장 크게 내려갔을 때: 최고점보다 <b class="dn">${(x.worst*100).toFixed(1)}%</b> (${ym(x.wd)}${x.wd===today()?", 지금도 이 상태예요":""})<br>기록한 주 중 올랐던 주 <b class="up">${x.up}번</b>, 내렸던 주 <b class="dn">${x.dn}번</b><br>지금은 시작 원금보다 <b class="${g>=0?"up":"dn"}">${sp(g)}</b></div>`}).join("")+`</div>
+ <p>그래프를 보면 오르다 꺾이고 다시 오르는 모습이 반복돼요. <b>내려가는 주도 꽤 많은데</b> 긴 시간으로 보면 시작할 때보다 높은 곳에 있어요. 이런 오르내림을 <b>변동성</b>이라고 해요. 변동성은 투자에서 자연스러운 일이에요.</p>
+ <p>다만 앞으로도 같은 결과가 나온다는 뜻은 아니에요. 어디까지나 <b>지난 기록</b>이에요.</p></div>`;
+ h+=`<div class="card learn"><h2>🧮 복리 계산기 (직접 바꿔 보세요)</h2>
+ <div class="flex"><label>처음 금액(원) <input type="number" data-k="calc|P" value="${CALC.P}"></label><label>매달 추가(원) <input type="number" data-k="calc|M" value="${CALC.M}"></label></div>
+ <div class="flex" style="margin-top:8px"><label>1년 수익률(%) <input class="w" type="number" data-k="calc|r" value="${CALC.r}"></label><label>기간(년) <input class="w" type="number" data-k="calc|y" value="${CALC.y}"></label></div>
+ <div class="tip" style="margin-top:12px">${n}년 뒤 <b style="font-size:20px">${man(tot)}</b><br>내가 넣은 돈 <b>${man(put)}</b> + 불어난 돈 <b class="up">${man(gain)}</b></div>
+ <div class="stack"><div style="width:${tot?put/tot*100:0}%;background:#9ca3af"></div><div style="width:${tot?Math.max(gain,0)/tot*100:0}%;background:var(--up)"></div></div>
+ <div class="sub">회색 = 내가 넣은 돈 · 빨강 = 복리로 불어난 돈</div>
+ <div class="scroll" style="margin-top:8px"><table><tr><th>기간</th>${[5,10,20,30].map(y=>`<th>${y}년 뒤</th>`).join("")}</tr><tr><td>합계</td>${[5,10,20,30].map(y=>`<td>${man(fv(y))}</td>`).join("")}</tr></table></div>
+ <p><b>72의 법칙</b>: 72를 수익률로 나누면 돈이 2배가 되는 대략의 기간이에요. 연 ${CALC.r}%라면 약 <b>${double}년</b>이에요.</p>
+ <div class="note">이 계산기는 매년 같은 수익률이 이어진다고 <b>가정한 예시</b>예요. 실제 투자는 해마다 오르내려서 이렇게 일정하지 않아요.</div></div>`;
+ h+=`<details class="card learn g"><summary>📖 낱말 사전</summary>
+ <p><b>수익률</b>: 넣은 돈이 몇 % 늘었거나 줄었는지.<br><b>원금</b>: 처음 넣은 돈.<br><b>복리</b>: 이자(수익)에도 다시 이자가 붙는 방식.<br><b>분산투자</b>: 여러 곳에 나눠 담아 위험을 줄이는 것.<br><b>변동성</b>: 가격이 오르내리는 정도.<br><b>리밸런싱</b>: 틀어진 비중을 계획대로 다시 맞추는 것.<br><b>보수</b>: ETF를 맡기는 대가로 내는 연간 수수료.</p></details>
+ <div class="note" style="margin-bottom:20px">교육용 설명이에요. 특정 상품을 사거나 팔라는 권유가 아니고, 실제 투자는 본인의 상황에 맞게 신중하게 판단해야 해요.</div>`;
+ return h}
+/* ---------- views ---------- */
+function infoOf(p){const T=pTotal(p),g=T-p.principal,pv=[...HS[p.id]].reverse().find(h=>h.d<today());return {p,T,g,r:g/p.principal*100,wd:pv?T-pv.t:null}}
+function compare(){
+ const I=S.people.map(infoOf),tT=I.reduce((s,x)=>s+x.T,0),tP=S.people.reduce((s,p)=>s+p.principal,0),tg=tT-tP,tr=tg/tP*100;
+ const best=I[0].r>=I[1].r?0:1;
+ let h=`<div class="two">`+I.map((x,k)=>`<div class="card hero"><div class="sub">${esc(x.p.name)}</div><div class="big" style="font-size:24px">₩${f(x.T)}</div><div class="pr ${x.g>=0?"up":"dn"}" style="font-size:22px">${sp(x.r)}</div><div class="sub">${sg(x.g)}</div><div class="sub" style="margin-top:8px;font-size:12px">${story(x.p,x.T)}</div></div>`).join("")+`</div>
+ <div class="card" style="margin-top:12px"><h2>합산</h2><div class="grid" style="margin:0"><div><div class="sub">합산 잔액</div><b>₩${f(tT)}</b></div><div><div class="sub">합산 원금</div><b>₩${f(tP)}</b></div><div><div class="sub">합산 수익률</div><b class="${tg>=0?"up":"dn"}">${sp(tr)} (${sg(tg)})</b></div></div>
+ <div class="sub" style="margin-top:8px">${S.pt?"시세 기준 "+esc(S.pt):"가격은 직접 입력한 값"}</div></div>`;
+ const sa=seriesOf(S.people[0]),sb=seriesOf(S.people[1]),mb=new Map(sb.map(h=>[h.d,h.t])),Pa=S.people[0].principal,Pb=S.people[1].principal;
+ const lines=[sa,sb].map((s,k)=>({n:S.people[k].name,c:COL[S.people[k].id],pts:s.map(h=>({d:h.d,v:val(h.t,S.people[k].principal)}))}));
+ h+=`<div style="margin-top:12px"></div>`+chartCard(lines,null,"잔액이 어떻게 변해 왔을까?")+yearly(S.people);
+ h+=`<div class="card"><h2>한눈에 비교</h2><div class="scroll"><table><tr><th></th>${I.map(x=>`<th>${esc(x.p.name)}</th>`).join("")}<th>합산</th></tr>
+ <tr><td>잔액</td>${I.map(x=>`<td>${f(x.T)}</td>`).join("")}<td>${f(tT)}</td></tr>
+ <tr><td>원금</td>${I.map(x=>`<td>${f(x.p.principal)}</td>`).join("")}<td>${f(tP)}</td></tr>
+ <tr><td>수익금</td>${I.map(x=>`<td class="${x.g>=0?"up":"dn"}">${sg(x.g)}</td>`).join("")}<td class="${tg>=0?"up":"dn"}">${sg(tg)}</td></tr>
+ <tr><td>수익률</td>${I.map((x,k)=>`<td class="${x.g>=0?"up":"dn"}"><b>${sp(x.r)}</b></td>`).join("")}<td class="${tg>=0?"up":"dn"}"><b>${sp(tr)}</b></td></tr>
+ <tr><td>직전 기록 대비</td>${I.map(x=>`<td class="${(x.wd||0)>=0?"up":"dn"}">${x.wd==null?"-":sg(x.wd)}</td>`).join("")}<td></td></tr></table></div></div>`;
+ const nm=names();
+ h+=`<div class="card"><h2>종목 구성 비교 (수량 · 비중)</h2><div class="scroll"><table><tr><th>종목</th>${I.map(x=>`<th>${esc(x.p.name)}</th>`).join("")}</tr>`+
+ nm.map(n=>`<tr><td>${esc(n)}</td>${I.map(x=>{const i=x.p.items.find(y=>y.n===n);return i?`<td>${i.q}주 · ${(x.T?i.p*i.q/x.T*100:0).toFixed(1)}%</td>`:"<td>-</td>"}).join("")}</tr>`).join("")+`</table></div></div>`;
+ const A=S.people.map(p=>new Map(HS[p.id].map(x=>[x.d,x.t]))),ds=[...new Set(S.people.flatMap(p=>HS[p.id].map(x=>x.d)))].sort().reverse().slice(0,12);
+ h+=`<div class="card"><h2>주간 기록 비교</h2><div class="scroll"><table><tr><th>날짜</th>${S.people.map(p=>`<th>${esc(p.name)}</th><th>수익률</th>`).join("")}</tr>`+
+ ds.map(d=>`<tr><td>${d}</td>${S.people.map((p,k)=>{const t=A[k].get(d);if(t==null)return "<td>-</td><td>-</td>";const r=(t-p.principal)/p.principal*100;return `<td>${f(t)}</td><td class="${r>=0?"up":"dn"}">${sp(r)}</td>`}).join("")}</tr>`).join("")+`</table></div><div class="note">최근 12주만 표시해요. 전체 기록은 그래프에 모두 반영돼요.</div></div>`;
+ return h}
+function person(p){
+ const T=pTotal(p),P=p.principal,g=T-P,r=g/P*100,cl=g>=0?"up":"dn",wsum=p.items.reduce((s,i)=>s+(+i.w||0),0),H=HS[p.id];
+ const prev=[...H].reverse().find(h=>h.d<today()),wd=prev?T-prev.t:0;
+ let h=`<div class="card hero"><div class="sub">${esc(p.name)} 잔액</div><div class="big">₩${f(T)}</div><div class="pr ${cl}">${sp(r)}</div>
+ <div class="grid"><div><div class="sub">원금</div><b>₩${f(P)}</b></div><div><div class="sub">수익금</div><b class="${cl}">${sg(g)}</b></div><div><div class="sub">직전 기록 대비</div><b class="${wd>=0?"up":"dn"}">${prev?sg(wd):"-"}</b></div></div>
+ <div class="sub" style="margin-top:10px">${story(p,T)}</div><div class="sub" style="margin-top:6px">${S.pt?"시세 기준 "+esc(S.pt):"가격은 직접 입력한 값"}</div></div>`;
+ const s=seriesOf(p);
+ h+=chartCard([{n:p.name,c:COL[p.id],pts:s.map(x=>({d:x.d,v:val(x.t,P)}))}],P,"잔액이 어떻게 변해 왔을까?")+yearly([p]);
+ h+=`<div class="card"><h2>보유 종목과 목표 비중 ${p.items.map(i=>i.w).join(" : ")}</h2><div class="scroll"><table><tr><th>종목</th><th>주식가격</th><th>수량</th><th>현재잔고</th><th>비중</th><th>목표</th><th>조정 수량</th></tr>`;
+ p.items.forEach((i,k)=>{const v=i.p*i.q,cur=T?v/T*100:0,adj=i.p?Math.round((i.w/100*T-v)/i.p):0;
+  h+=`<tr><td><span style="color:${PAL[k%6]}">●</span> ${esc(i.n)}</td><td><input type="number" inputmode="decimal" data-k="${p.id}|p|${i.id}" value="${i.p}"></td><td><input type="number" inputmode="numeric" data-k="${p.id}|q|${i.id}" value="${i.q}"></td><td>${f(v)}</td><td>${cur.toFixed(1)}%</td><td><input class="w" type="number" inputmode="decimal" data-k="${p.id}|w|${i.id}" value="${i.w}"></td><td class="${adj>0?"up":adj<0?"dn":""}">${adj>0?"+"+adj+"주 매수":adj<0?adj+"주 매도":"-"}</td></tr>`});
+ h+=`<tr><td><b>합계</b></td><td></td><td></td><td><b>${f(T)}</b></td><td>100%</td><td>${wsum}${wsum!==100?" ⚠️":""}</td><td></td></tr></table></div>
+ <div class="stack">${p.items.map((i,k)=>`<div style="width:${T?i.p*i.q/T*100:0}%;background:${PAL[k%6]}"></div>`).join("")}</div>
+ <div class="note">조정 수량은 목표 비중에 맞추려면 사거나 팔아야 하는 대략의 수량이에요(수수료 제외).</div></div>`;
+ h+=`<div class="card"><h2>주간 기록</h2><div class="scroll"><table><tr><th>날짜</th><th>잔액</th><th>전주 대비</th><th>수익률</th></tr>`;
+ [...H].reverse().slice(0,12).forEach(x=>{const k=H.findIndex(y=>y.d===x.d),pv=H[k-1],df=pv?x.t-pv.t:0,rt=(x.t-P)/P*100;
+  h+=`<tr><td>${esc(x.d)}</td><td>${f(x.t)}</td><td class="${df>=0?"up":"dn"}">${pv?sg(df)+" ("+sp(df/pv.t*100)+")":"-"}</td><td class="${rt>=0?"up":"dn"}">${sp(rt)}</td></tr>`});
+ h+=`</table></div><div class="note">최근 12주만 표시해요. 전체 ${H.length}개 기록은 그래프에 모두 반영돼요.</div></div>`;
+ h+=`<details class="card"><summary>설정 (이름, 원금, 종목 추가·삭제)</summary><div style="margin-top:12px"><div class="flex"><span>이름</span><input class="t" style="min-width:100px;width:140px" data-k="${p.id}|name" value="${esc(p.name)}"><span>원금</span><input type="number" data-k="${p.id}|P" value="${P}"></div>
+ <div class="scroll" style="margin-top:10px"><table><tr><th>종목명</th><th>검색용 티커(선택)</th><th></th></tr>`;
+ p.items.forEach(i=>{h+=`<tr><td><input class="t" data-k="${p.id}|n|${i.id}" value="${esc(i.n)}"></td><td><input class="t" style="min-width:100px" data-k="${p.id}|tk|${i.id}" value="${esc(i.tk||"")}"></td><td><button class="btn d s" data-a="del|${p.id}|${i.id}">${armed==="del|"+p.id+"|"+i.id?"확인?":"삭제"}</button></td></tr>`});
+ h+=`</table></div><div class="flex" style="margin-top:10px"><button class="btn" data-a="add|${p.id}">+ 종목 추가</button><button class="btn d" data-a="reset">${armed==="reset"?"정말 전체 초기화?":"설정 전체 초기화"}</button></div></div></details>`;
+ return h}
+function render(){
+ const a=document.activeElement,fk=a&&a.dataset&&a.dataset.k,ss=a&&a.selectionStart;
+ if(tab!=="통합"&&tab!=="배우기"&&!byId(tab))tab="통합";
+ let h=`<div class="tabs"><button class="${tab==="통합"?"on":""}" data-a="t|통합">통합</button>`+S.people.map(p=>`<button class="${tab===p.id?"on":""}" data-a="t|${p.id}">${esc(p.name)}</button>`).join("")+`<button class="${tab==="배우기"?"on":""}" data-a="t|배우기">📚 배우기</button></div>`;
+ h+=tab==="통합"?compare():tab==="배우기"?learn():person(byId(tab));
+ document.getElementById("app").innerHTML=h;document.getElementById("sync").textContent=EDIT?"✏️ 편집 중":"";document.getElementById("conn").innerHTML=connHtml();document.querySelectorAll("[data-k]").forEach(e=>{if(!e.dataset.k.startsWith("calc")&&!EDIT){e.readOnly=true;e.tabIndex=-1}});
+ if(fk){const e=document.querySelector('[data-k="'+fk.replace(/"/g,'\\"')+'"]');if(e){e.focus();try{e.setSelectionRange(ss,ss)}catch(x){}}}}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;const q=b.dataset.a.split("|"),op=q[0];
+ if(!["t","m","g"].includes(op))return;
+ if(op==="t"){tab=q[1];armed="";render();window.scrollTo(0,0);return}
+ if(op==="m"){mode=q[1];render();return}
+ if(op==="g"){rng=+q[1];render();return}
+ if(op==="px"){updatePrices(false);return}
+ if(op==="rec"){autoWeekly(true);return}
+ if(op==="add"){byId(q[1]).items.push({id:"n"+Date.now(),n:"새 종목",p:0,q:0,w:0,tk:""});persist();render();return}
+ if(armed!==b.dataset.a){armed=b.dataset.a;render();return}
+ armed="";
+ if(op==="del"){const p=byId(q[1]);p.items=p.items.filter(i=>i.id!==q[2])}else if(op==="reset")S=JSON.parse(JSON.stringify(DATA.S));
+ persist();render()});
+document.addEventListener("input",e=>{
+ const k=e.target.dataset.k;if(!k)return;const q=k.split("|");if(q[0]!=="calc"&&!EDIT)return;if(q[0]==="calc"){CALC[q[1]]=parseFloat(e.target.value)||0;render();return}const p=byId(q[0]),raw=e.target.value,v=parseFloat(raw)||0;if(!p)return;
+ if(q[1]==="name")p.name=raw;else if(q[1]==="P")p.principal=v||1;
+ else{const i=p.items.find(x=>x.id===q[2]);if(!i)return;
+  if(q[1]==="n"||q[1]==="tk")i[q[1]]=raw;
+  else if(q[1]==="p"){S.people.forEach(pp=>pp.items.forEach(y=>{if(y.n===i.n)y.p=v}))}
+  else i[q[1]]=v}
+ persist();render()});
+render();loadData();setInterval(loadData,1800000);
+
+
+</script>
+</body>
+</html>
