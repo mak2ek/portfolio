@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const FILE = "data.json", DAY = 86400e3;
 const data = JSON.parse(fs.readFileSync(FILE, "utf8"));
-const codes = [...new Set(data.people.flatMap(p => p.items.map(i => i.code)))];
+const codes = [...new Set(data.people.flatMap(p => p.items.map(i => i.code)))].filter(c => c !== "CASH");
 const iso = t => new Date(t).toISOString().slice(0, 10);
 const todayKST = iso(Date.now() + 9 * 36e5);
 const UA = { "User-Agent": "Mozilla/5.0" };
@@ -52,6 +52,7 @@ for (const d of sats.slice(0, 8).reverse()) {
     if (h.some(r => r.d === d)) continue;
     let t = 0, ok = true;
     for (const i of p.items) {
+      if (i.code === "CASH") { t += i.q; continue; }
       const b = lastOn(px[i.code], d);
       if (!b || Date.parse(d) - Date.parse(b[0]) > 7 * DAY) { ok = false; break; }
       t += b[1] * i.q;
