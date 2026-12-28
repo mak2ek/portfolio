@@ -363,7 +363,7 @@ async function autoWeekly(force){
 
 function connHtml(){const base="가격 기준 "+esc(DATA.pricesAsOf)+" 종가 · 마지막 갱신 "+esc(DATA.updated)+(LIVE?" · "+esc(LIVE):"");
  if(!EDIT)return base;
- return `<div class="tip">✏️ <b>수정 모드</b> — 선홍이/민영이 탭에서 수량과 목표 비중을 고치고(원금·종목은 맨 아래 "수정" 칸), <b>💾 저장</b>을 눌러요. 가격은 자동이라 고치지 않아요.<br>${esc(status)}</div>`+(NEEDTOK?`<div class="flex"><input id="tokin" class="t" placeholder="github_pat_... 붙여넣기"><button class="btn s" data-a="tok">토큰 저장</button></div>`:"")+`<div class="flex"><button class="btn p s" data-a="save">💾 저장</button><button class="btn s" data-a="end">나가기 (저장 안 한 내용은 취소)</button></div>`}
+ return `<div class="tip">✏️ <b>수정 모드</b> — 선홍이/민영이 탭에서 수량과 목표 비중을 고치고(원금·종목은 맨 아래 "수정" 칸), <b>💾 저장</b>을 눌러요. 가격은 자동이라 고치지 않아요.<br>${esc(status)}</div>`+(NEEDTOK?`<div class="flex"><input id="tokin" class="t" placeholder="github_pat_... 붙여넣기"><button class="btn s" data-a="tok">토큰 저장</button></div>`:"")+`<div class="flex"><button class="btn p s" data-a="save">💾 저장</button><button class="btn s" data-a="sec">🔑 모든 기기에서 쓰기</button><button class="btn s" data-a="end">나가기 (저장 안 한 내용은 취소)</button></div>`}
 async function loadData(){
  if(EDIT)return;
  const us=[];
@@ -376,7 +376,7 @@ async function loadData(){
 const PIN_HASH="0aab5e232c5075e40f14b75f753d9c42ed4c8c8e8f1cc562f2e9f5da1cd101d3";
 let PINVAL="",TOKEN="",NEEDTOK=false;
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function ckey(pin){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:new TextEncoder().encode("pf-salt-1"),iterations:100000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function ckey(pin){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:new TextEncoder().encode("pf-salt-1"),iterations:600000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 const toB=u=>btoa(String.fromCharCode(...u)),fromB=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function encTok(pin,t){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await ckey(pin),new TextEncoder().encode(t)));return toB(iv)+"."+toB(c)}
 async function decTok(pin,t){const a=t.split(".");return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB(a[0])},await ckey(pin),fromB(a[1])))}
@@ -384,8 +384,20 @@ function showLock(){document.getElementById("lockbox").innerHTML=`<div class="fl
 async function unlock(){const v=document.getElementById("pin").value;
  if(await sha(v)!==PIN_HASH){document.getElementById("lockmsg").textContent="비밀번호가 달라요";return}
  PINVAL=v;EDIT=true;document.body.classList.add("edit");document.getElementById("lockbox").innerHTML="";status="";render()}
+let SKIPSEC=false;
 async function getToken(){if(TOKEN)return TOKEN;let s=null;try{s=localStorage.getItem("pf-tok")}catch(e){}
- if(s){try{TOKEN=await decTok(PINVAL,s);return TOKEN}catch(e){}}return null}
+ if(s){try{TOKEN=await decTok(PINVAL,s);return TOKEN}catch(e){}}
+ if(!SKIPSEC){const us=[],ri=repoInfo();if(ri)us.push("https://raw.githubusercontent.com/"+ri.o+"/"+ri.n+"/main/sec.txt");us.push("sec.txt");
+  for(const u of us){try{const r=await fetch(u+"?t="+Date.now());if(!r.ok)continue;TOKEN=await decTok(PINVAL,(await r.text()).trim());return TOKEN}catch(e){}}}
+ return null}
+async function publishSec(){const ri=repoInfo();if(!ri){status="github.io 주소로 연 화면에서만 할 수 있어요.";render();return}
+ const tk=await getToken();if(!tk){NEEDTOK=true;status="먼저 GitHub 토큰을 입력해 주세요.";render();return}
+ status="설정 중...";render();
+ try{const path=`/repos/${ri.o}/${ri.n}/contents/sec.txt`;let sha;try{sha=(await gh("GET",path,tk)).sha}catch(e){}
+  const body={message:"모든 기기에서 비밀번호만으로 수정 가능하게 설정",content:b64u(await encTok(PINVAL,tk))};if(sha)body.sha=sha;
+  await gh("PUT",path,tk,body);status="✅ 설정 완료. 이제 어느 기기에서든 비밀번호만 입력하면 수정·저장돼요."}
+ catch(e){status="설정 실패: "+((e&&e.message)||e)}
+ render()}
 async function saveToken(){const v=((document.getElementById("tokin")||{}).value||"").trim();
  if(v.length<20){status="토큰을 붙여 넣어 주세요.";render();return}
  TOKEN=v;NEEDTOK=false;try{localStorage.setItem("pf-tok",await encTok(PINVAL,TOKEN))}catch(e){}
@@ -406,7 +418,7 @@ async function saveRemote(){
   await gh("PUT",path,tk,{message:"수정: 수량/원금 (사이트에서 저장)",content:b64u(fmtData(d)),sha:cur.sha});
   try{await gh("POST",`/repos/${ri.o}/${ri.n}/actions/workflows/update.yml/dispatches`,tk,{ref:"main"})}catch(e){}
   DATA=d;status="✅ 저장했어요. 1~2분 안에 가격 갱신까지 반영돼요."
- }catch(e){status="저장 실패: "+((e&&e.message)||e)+" (토큰 권한이나 만료를 확인해 주세요)";if(/^40[13]/.test(String(e&&e.message))){try{localStorage.removeItem("pf-tok")}catch(x){}TOKEN="";NEEDTOK=true}}
+ }catch(e){status="저장 실패: "+((e&&e.message)||e)+" (토큰 권한이나 만료를 확인해 주세요)";if(/^40[13]/.test(String(e&&e.message))){try{localStorage.removeItem("pf-tok")}catch(x){}TOKEN="";SKIPSEC=true;NEEDTOK=true}}
  render()}
 /* ---------- series & chart ---------- */
 function seriesOf(p){const d=today(),a=HS[p.id].filter(h=>h.d!==d);a.push({d,t:Math.round(pTotal(p))});a.sort((x,y)=>x.d<y.d?-1:1);
@@ -554,6 +566,7 @@ document.addEventListener("click",e=>{
  if(op==="end"){location.reload();return}
  if(op==="save"){saveRemote();return}
  if(op==="tok"){saveToken();return}
+ if(op==="sec"){publishSec();return}
  if(!EDIT&&!["t","m","g"].includes(op))return;
  if(op==="px"||op==="rec")return;
  if(op==="t"){tab=q[1];armed="";render();window.scrollTo(0,0);return}
